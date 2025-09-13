@@ -1,0 +1,274 @@
+/* ===== Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== Header ===== */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: #ff6347;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  z-index: 1000;
+}
+
+header .logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.search-bar input {
+  padding: 5px 10px;
+  border-radius: 5px 0 0 5px;
+  border: none;
+  outline: none;
+}
+
+.search-bar button {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 0 5px 5px 0;
+  cursor: pointer;
+  background-color: white;
+}
+
+.cart {
+  cursor: pointer;
+  position: relative;
+  font-size: 1.5rem;
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: red;
+  color: white;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+/* ===== Hero ===== */
+.hero {
+  height: 400px;
+  background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=1200') center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  margin-top: 65px;
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0,0,0,0.4);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-content h2 {
+  font-size: 2.5rem;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin: 10px 0;
+}
+
+.hero-content button {
+  padding: 10px 20px;
+  border: none;
+  background-color: #ff9800;
+  border-radius: 5px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.hero-content button:hover {
+  background-color: #e67300;
+}
+
+/* ===== Pizza Items ===== */
+.pizza-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 40px 20px;
+}
+
+.item {
+  background: #fff;
+  width: 260px;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+.item img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.item h3 {
+  margin: 5px 0;
+}
+
+.item p {
+  margin: 3px 0;
+}
+
+.item button {
+  margin: 5px 5px 0 5px;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.item .buy {
+  background: #4caf50;
+  color: white;
+}
+
+.item .buy:hover {
+  background: #3e8e41;
+}
+
+.item .btn {
+  background: #ff6347;
+  color: white;
+}
+
+.item .btn:hover {
+  background: #e5533d;
+}
+
+/* ===== Cart Panel ===== */
+.cart-panel {
+  position: fixed;
+  top: 0;
+  right: -350px;
+  width: 320px;
+  height: 100%;
+  background: white;
+  box-shadow: -3px 0 15px rgba(0,0,0,0.2);
+  transition: 0.3s;
+  padding: 20px;
+  z-index: 2000;
+  overflow-y: auto;
+}
+
+.cart-panel.active {
+  right: 0;
+}
+
+.cart-item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 5px;
+}
+
+.cart-item img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.cart-item button {
+  background: red;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.cart-total {
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.close-cart {
+  cursor: pointer;
+  font-size: 1.3rem;
+  position: absolute;
+  top: 10px;
+  right: 15px;
+}
+#contact {
+  text-align: center;
+  padding: 40px 20px;
+  background-color: #fff3e0;
+  
+}
+
+/* ===== Footer ===== */
+footer {
+  background: #ff6347;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+/* ===== Responsive ===== */
+@media(max-width:768px){
+  nav {
+    display: none;
+  }
+  .menu-toggle {
+    display: block;
+    font-size: 1
+  }
+}

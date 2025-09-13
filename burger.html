@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kunshrii Burgers</title>
+  <link rel="stylesheet" href="burger.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">Kunshrii</div>
+
+  <!-- Navigation -->
+  <nav id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="#offers">Offers</a>
+    <a href="#menu">Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="header-right">
+    <div class="search-bar">
+      <input type="text" placeholder="Search menu...">
+      <button>🔍</button>
+    </div>
+    <div class="cart" id="cartIcon">🛍 <span class="cart-count" id="cartCount">0</span></div>
+
+    <!-- Hamburger -->
+    <div class="menu-toggle" id="menuToggle">☰</div>
+  </div>
+</header>
+
+<!-- ✅ Hero Banner -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h2>🍔 Welcome to Kunshrii Burgers</h2>
+    <p>Delicious Burgers, Juicy Bites!</p>
+    <button onclick="document.querySelector('#burger-container').scrollIntoView({behavior:'smooth'})">
+      Explore Burgers
+    </button>
+  </div>
+</section>
+
+<!-- ✅ Burger Cards -->
+<section id="burger-container" class="burger-list"></section>
+
+<!-- ✅ Cart Panel -->
+<div class="cart-panel" id="cartPanel">
+  <span class="close-cart" id="closeCart" style="cursor: pointer;">✖</span>
+  <h3>Your Cart</h3>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-total" id="cartTotal">Total: ₹0</div>
+  <button class="checkout-btn"><span style="font-size: 1.2rem; font-weight: 300;">Checkout</span></button>
+</div>
+
+<section id="contact">
+  <h2>Contact Us</h2>
+  <p>Email: info@kunshrii.com</p>
+  <p>Phone: +91 8709785452</p>
+  <p>Address: Made Kunshrii but not started. Start anytime!</p>
+</section>
+
+<footer>
+  <p>© 2025 Kunshrii Burgers. All Rights Reserved.</p>
+</footer>
+
+<script src="burger.js"></script>
+<script>
+  // ✅ Hamburger Menu Toggle
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+  });
+
+  // ✅ Cart Panel Toggle
+  const cartIcon = document.getElementById("cartIcon");
+  const cartPanel = document.getElementById("cartPanel");
+  const closeCart = document.getElementById("closeCart");
+
+  cartIcon.addEventListener("click", () => {
+    cartPanel.classList.add("active");
+  });
+
+  closeCart.addEventListener("click", () => {
+    cartPanel.classList.remove("active");
+  });
+</script>
+</body>
+</html>

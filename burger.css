@@ -1,0 +1,418 @@
+/* ===== Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+/* ===== Header ===== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: #ff9800;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+header .logo {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+header nav a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+}
+
+header nav a:hover {
+  text-decoration: underline;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  margin-right: 20px;
+}
+
+.search-bar input {
+  padding: 5px 10px;
+  border-radius: 5px 0 0 5px;
+  border: none;
+  outline: none;
+}
+
+.search-bar button {
+  padding: 5px 10px;
+  border-radius: 0 5px 5px 0;
+  border: none;
+  cursor: pointer;
+  background-color: white;
+}
+
+.cart {
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* ===== Hero Banner ===== */
+.hero {
+  height: 400px;
+  background: url('https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=1200') center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0,0,0,0.5); /* dark overlay */
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h2 {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.hero button {
+  padding: 10px 20px;
+  background-color: #ff9800;
+  border: none;
+  color: white;
+  font-size: 18px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.hero button:hover {
+  background-color: #e68a00;
+}
+
+/* ===== Burger Cards ===== */
+.burger-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 40px 20px;
+  gap: 20px;
+  background-color: #f9f9f9;
+}
+
+.burger-card {
+  background-color: white;
+  width: 260px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  text-align: center;
+  padding: 15px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.burger-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.burger-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.burger-card h3 {
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.burger-card p {
+  font-size: 16px;
+  margin: 5px 0;
+}
+
+.burger-card button {
+  padding: 8px 15px;
+  margin: 5px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.burger-card .add-cart {
+  background-color: #ff9800;
+  color: white;
+}
+
+.burger-card .add-cart:hover {
+  background-color: #e68a00;
+}
+
+.burger-card .buy-now {
+  background-color: #4caf50;
+  color: white;
+}
+
+.burger-card .buy-now:hover {
+  background-color: #3e8e41;
+}
+
+/* ===== Contact Section ===== */
+#contact {
+  text-align: center;
+  padding: 40px 20px;
+  background-color: #fff3e0;
+}
+
+#contact h2 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+#contact p {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+/* ===== Footer ===== */
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #ff9800;
+  color: white;
+  font-weight: 600;
+}
+
+/* Default: show links */
+#navLinks {
+  display: flex;
+  gap: 30px;
+}
+
+/* Hamburger button */
+.menu-toggle {
+  font-size: 2rem;
+  cursor: pointer;
+  display: none;
+  user-select: none;
+}
+
+/* 📱 Mobile view */
+@media (max-width: 768px) {
+  #navLinks {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    right: 15px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    width: 200px;   /* chhota dropdown */
+  }
+
+  #navLinks a {
+    padding: 8px;
+    text-align: left;
+    display: block;
+    color: #333;
+    text-decoration: none;
+  }
+
+  #navLinks.active {
+    display: flex; /* Show when active */
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+/* Hide menu on small screens */
+nav {
+  display: flex;
+  gap: 20px;
+}
+.menu-toggle {
+  display: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/* Mobile Menu */
+@media (max-width: 768px) {
+  nav {
+    display: none;
+    flex-direction: column;
+    background: #fff;
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    padding: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    border-radius: 10px;
+  }
+  nav.active {
+    display: flex;
+  }
+  .menu-toggle {
+    display: block;
+  }
+}
+/* Mobile Menu */
+nav {
+  display: flex;
+  gap: 20px;
+}
+.menu-toggle {
+  display: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/* ✅ Dropdown Menu for Mobile */
+@media (max-width: 768px) {
+  nav {
+    display: none;
+    flex-direction: column;
+    background: #fff;
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    padding: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    border-radius: 10px;
+    z-index: 999;
+  }
+  nav.active {
+    display: flex;
+  }
+  .menu-toggle {
+    display: block;
+  }
+}
+
+/* ✅ Cart Panel */
+.cart-panel {
+  position: fixed;
+  top: 0;
+  right: -350px;
+  width: 320px;
+  height: 100%;
+  background: #fff;
+  box-shadow: -3px 0 15px rgba(0, 0, 0, 0.2);
+  transition: right 0.3s ease;
+  padding: 20px;
+  z-index: 2000;
+  overflow-y: auto;
+}
+.cart-panel.active {
+  right: 0;
+}
+/* Burger Item Cards */
+.item {
+  background: #fff;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.2s ease-in-out;
+}
+
+.item img {
+  width: 100%;          /* Container ke hisaab se fit karega */
+  max-width: 250px;     /* Ek fixed max width */
+  height: 250px;        /* Sabko ek equal height */
+  object-fit: cover;    /* Image crop ho ke neat lagegi */
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+.item {
+  background: #fff;
+  padding: 15px;
+  margin: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: 0.3s;
+}
+
+.item img {
+  width: 100%;
+  max-width: 250px;
+  border-radius: 10px;
+}
+
+.item .offer {
+  color: red;
+  font-weight: bold;
+}
+
+.item .price-tag {
+  font-size: 18px;
+  margin: 5px 0;
+}
+
+.item .price-tag del {
+  color: gray;
+  font-size: 14px;
+}
+
+.item button {
+  margin: 5px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.item button.buy {
+  background: green;
+  color: white;
+}
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f9f9f9;
+  padding: 8px;
+  margin: 5px 0;
+  border-radius: 8px;
+}
+
+.cart-item img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+
